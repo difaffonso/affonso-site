@@ -579,8 +579,39 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
 .reveal.in{animation:riseIn .9s cubic-bezier(.22,.61,.36,1) forwards}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;animation:none!important}*{scroll-behavior:auto}}
 </style>
+<style>
+section[id]{scroll-margin-top:84px}
+.site-head{background:rgba(11,12,15,.94)!important}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;color:#C9A227;font-size:28px;line-height:1;transition:transform .25s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq>p{padding-bottom:26px}
+.swipe-hint{display:none}
+#ir-topo{position:fixed;left:20px;bottom:24px;z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#13151A;border:1px solid rgba(201,162,39,.5);color:#E7D285;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+#ir-topo.on{opacity:1;visibility:visible}
+#ir-topo svg{width:22px;height:22px}
+@media(max-width:700px){
+ .site-head>div:first-child{height:70px!important}
+ .site-head img{height:48px!important}
+ .mobile-menu{max-height:calc(100vh - 71px);max-height:calc(100dvh - 71px);overflow-y:auto}
+ section[id]:not(#topo){padding-top:68px!important;padding-bottom:68px!important}
+ #mesma-equipe{padding-bottom:0!important}
+ .spec-grid{grid-template-columns:1fr 1fr!important;gap:12px!important}
+ .spec-card:not(.spec-wide){padding:18px 16px!important}
+ .spec-card:not(.spec-wide)>p{display:none}
+ .spec-card:not(.spec-wide)>div:first-child{width:42px!important;height:42px!important;margin-bottom:14px!important}
+ .spec-card:not(.spec-wide) h3{font-size:20px!important;line-height:1.15}
+ .spec-card .spec-link{margin-top:10px!important}
+ .swipe-hint{display:block;margin:-14px 0 14px;font-size:14px;color:rgba(231,210,133,.85)}
+ .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -28px;padding:0 28px 14px;scroll-padding-left:28px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .swipe::-webkit-scrollbar{display:none}
+ .swipe>*{flex:0 0 82%!important;scroll-snap-align:start}
+ .swipe .reveal,.swipe>.reveal{opacity:1!important;animation:none!important}
+}
+</style>
 </helmet>
-<div ref="{{ root }}" style="font-family:'Hanken Grotesk',system-ui,sans-serif;background:#0B0C0F;color:#F4F2EC;line-height:1.6;overflow-x:hidden;position:relative">
+<div ref="{{ root }}" style="font-family:'Hanken Grotesk',system-ui,sans-serif;background:#0B0C0F;color:#F4F2EC;line-height:1.6;overflow-x:clip;position:relative">
 
 <div class="topbar-wrap" style="background:linear-gradient(90deg,#090A0C,#0F1115 50%,#090A0C);border-bottom:1px solid rgba(201,162,39,.18)">
   <div style="max-width:1200px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap" class="topbar">
@@ -599,7 +630,7 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
   </div>
 </div>
 
-<header style="position:sticky;top:0;z-index:50;background:rgba(11,12,15,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(201,162,39,.14)">
+<header class="site-head" style="position:sticky;top:0;z-index:50;background:rgba(11,12,15,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(201,162,39,.14)">
   <div style="max-width:1200px;margin:0 auto;padding:0 28px;height:92px;display:flex;align-items:center;justify-content:space-between">
     <a href="#topo" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F4F2EC">
       <img src="2b34c46d-afb8-4baa-aa8a-d7f7a3af9fd2.png" alt="Affonso Odontologia — clínica de implantes e estética em Itaquera, SP" style="height:62px;width:auto;display:block">
@@ -741,7 +772,7 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
       <h2 class="reveal" style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(32px,4.6vw,54px);line-height:1.05;letter-spacing:-.01em;color:#F4F2EC">Todas as especialidades,<br>num só lugar.</h2>
       <p class="reveal" style="margin-top:20px;font-size:17px;color:rgba(244,242,236,.6);font-weight:300;line-height:1.6">Da prevenção aos tratamentos mais complexos — sempre com acompanhamento especializado e foco no seu conforto.</p>
     </div>
-    <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px">
+    <div class="spec-grid" data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px">
       <article class="reveal spec-card" style="background:linear-gradient(180deg,#13151A,#0E1014);border:1px solid rgba(201,162,39,.14);border-radius:18px;padding:30px 28px;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .4s,box-shadow .4s;position:relative;overflow:hidden">
         <div style="width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(240,220,147,.18),rgba(201,162,39,.08));border:1px solid rgba(201,162,39,.2);color:#E7D285;margin-bottom:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:25px;height:25px"><path d="M8 5h8l-1 4H9z"></path><path d="M10 9l-1 9a3 3 0 0 0 6 0l-1-9"></path><path d="M9.6 12.5h4.8M9.8 15.5h4.4"></path></svg></div>
         <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:23px;color:#F4F2EC">Implantes Dentários</h3>
@@ -796,7 +827,7 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
         <p style="margin-top:8px;font-size:14.5px;color:rgba(244,242,236,.58);font-weight:300;line-height:1.55">Cuidado acolhedor e especializado para o sorriso das crianças.</p>
         <a class="spec-link" href="odontopediatria-itaquera.html" aria-label="Saiba mais sobre Odontopediatria" style="display:inline-block;margin-top:16px;font-size:14.5px;font-weight:600;color:#E7D285;text-decoration:none">Saiba mais →<span style="position:absolute;inset:0"></span></a>
       </article>
-      <article class="reveal spec-card" style="grid-column:1/-1;background:linear-gradient(135deg,#1a1810,#0E1014 60%);border:1px solid rgba(201,162,39,.3);border-radius:18px;padding:32px 28px;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .4s,box-shadow .4s;position:relative;overflow:hidden">
+      <article class="reveal spec-card spec-wide" style="grid-column:1/-1;background:linear-gradient(135deg,#1a1810,#0E1014 60%);border:1px solid rgba(201,162,39,.3);border-radius:18px;padding:32px 28px;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .4s,box-shadow .4s;position:relative;overflow:hidden">
         <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(25px,3vw,32px);line-height:1.15;color:#F4F2EC">Dor de cabeça, na nuca, zumbido? Pode ter relação com a ATM.</h3>
         <p style="margin-top:12px;max-width:72ch;font-size:16px;color:rgba(244,242,236,.68);font-weight:300;line-height:1.65">Apertar os dentes sobrecarrega os músculos do rosto e desgasta os dentes, e muita gente nem percebe que aperta. Se você já passou por médicos e a dor continua, vale examinar também a boca.</p>
         <a class="spec-link" href="atm-bruxismo-itaquera.html" aria-label="Saiba mais sobre ATM e bruxismo" style="display:inline-block;margin-top:16px;font-size:15px;font-weight:600;color:#E7D285;text-decoration:none">Entenda a ATM e o bruxismo →<span style="position:absolute;inset:0"></span></a>
@@ -814,30 +845,24 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
       <p class="reveal" style="margin-top:20px;font-size:17px;color:rgba(244,242,236,.6);font-weight:300;line-height:1.6">Respostas diretas, sem enrolação e sem jargão. Se ficar qualquer dúvida, é só perguntar no WhatsApp.</p>
     </div>
     <div style="max-width:820px">
-      <div class="reveal" style="border-top:1px solid rgba(201,162,39,.14);padding:26px 0">
-        <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:10px">Implante dói?</h3>
+      <details class="reveal faq" style="border-top:1px solid rgba(201,162,39,.14)"><summary><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:0">Implante dói?</h3></summary>
         <p style="font-size:16px;color:rgba(244,242,236,.66);font-weight:300;line-height:1.72;max-width:70ch">A cirurgia é feita com anestesia local: durante o procedimento você não sente dor. O desconforto costuma aparecer nos primeiros dias, parecido com o de uma extração, e é controlado com a medicação prescrita. A maior parte dos pacientes retoma a rotina no dia seguinte.</p>
-      </div>
-      <div class="reveal" style="border-top:1px solid rgba(201,162,39,.14);padding:26px 0">
-        <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:10px">Quanto tempo demora o tratamento todo?</h3>
+      </details>
+      <details class="reveal faq" style="border-top:1px solid rgba(201,162,39,.14)"><summary><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:0">Quanto tempo demora o tratamento todo?</h3></summary>
         <p style="font-size:16px;color:rgba(244,242,236,.66);font-weight:300;line-height:1.72;max-width:70ch">Depende do seu caso. Depois de colocado, o implante precisa se integrar ao osso — esse período costuma levar de 3 a 6 meses. Só então a prótese, o dente definitivo, é instalada. Em algumas situações dá para colocar um dente provisório no mesmo dia; em outras, não. Isso é definido a partir do exame, nunca antes dele.</p>
-      </div>
-      <div class="reveal" style="border-top:1px solid rgba(201,162,39,.14);padding:26px 0">
-        <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:10px">Vou ficar sem dente durante o processo?</h3>
+      </details>
+      <details class="reveal faq" style="border-top:1px solid rgba(201,162,39,.14)"><summary><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:0">Vou ficar sem dente durante o processo?</h3></summary>
         <p style="font-size:16px;color:rgba(244,242,236,.66);font-weight:300;line-height:1.72;max-width:70ch">Na maior parte dos casos, não. É possível usar um provisório enquanto o implante integra — fixo ou removível, conforme a região da boca e a estabilidade do implante. Você sai da avaliação sabendo exatamente como vai ficar durante a espera.</p>
-      </div>
-      <div class="reveal" style="border-top:1px solid rgba(201,162,39,.14);padding:26px 0">
-        <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:10px">E se eu não tiver osso suficiente?</h3>
+      </details>
+      <details class="reveal faq" style="border-top:1px solid rgba(201,162,39,.14)"><summary><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:0">E se eu não tiver osso suficiente?</h3></summary>
         <p style="font-size:16px;color:rgba(244,242,236,.66);font-weight:300;line-height:1.72;max-width:70ch">É comum em quem perdeu o dente há bastante tempo: o osso vai reduzindo com os anos. Isso não quer dizer que você não pode fazer implante. Existe o enxerto ósseo, que reconstrói a região antes ou junto da colocação do implante. Só a tomografia mostra a real quantidade de osso — por isso a avaliação com exame de imagem é indispensável.</p>
-      </div>
-      <div class="reveal" style="border-top:1px solid rgba(201,162,39,.14);padding:26px 0">
-        <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:10px">Qual a diferença entre implante unitário e protocolo?</h3>
+      </details>
+      <details class="reveal faq" style="border-top:1px solid rgba(201,162,39,.14)"><summary><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:0">Qual a diferença entre implante unitário e protocolo?</h3></summary>
         <p style="font-size:16px;color:rgba(244,242,236,.66);font-weight:300;line-height:1.72;max-width:70ch">O implante unitário repõe um dente só: um pino, um dente. O protocolo (prótese fixa) é indicado para quem perdeu todos ou quase todos os dentes de uma arcada — colocam-se alguns implantes e sobre eles é fixada uma prótese com todos os dentes, que não sai da boca. Um não é melhor que o outro: são indicações diferentes, definidas pelo seu caso.</p>
-      </div>
-      <div class="reveal" style="border-top:1px solid rgba(201,162,39,.14);padding:26px 0">
-        <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:10px">Como eu pago?</h3>
+      </details>
+      <details class="reveal faq" style="border-top:1px solid rgba(201,162,39,.14)"><summary><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;color:#F4F2EC;line-height:1.25;margin-bottom:0">Como eu pago?</h3></summary>
         <p style="font-size:16px;color:rgba(244,242,236,.66);font-weight:300;line-height:1.72;max-width:70ch">O tratamento pode ser parcelado. Você recebe o orçamento por escrito, com as etapas detalhadas, e decide em casa, com calma. Aqui não existe pressão para assinar na hora.</p>
-      </div>
+      </details>
       <div class="reveal" style="border-top:1px solid rgba(201,162,39,.14);padding-top:30px;margin-top:6px">
         <a href="implante-dentario-itaquera.html" style="display:inline-flex;align-items:center;gap:8px;margin-right:12px;margin-bottom:10px;font-size:15px;font-weight:600;color:#E7D285;text-decoration:none;padding:14px 24px;border-radius:40px;border:1px solid rgba(201,162,39,.42)">Ver tudo sobre implante dentário<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         <a href="protocolo-dentario-itaquera.html" style="display:inline-flex;align-items:center;gap:8px;margin-right:12px;margin-bottom:10px;font-size:15px;font-weight:600;color:#E7D285;text-decoration:none;padding:14px 24px;border-radius:40px;border:1px solid rgba(201,162,39,.42)">Entender o protocolo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
@@ -860,14 +885,15 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
       </div>
       <a class="reveal cta-ghost" href="https://wa.me/5511987669852?text=Ol%C3%A1!%20Vi%20os%20resultados%20no%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;color:#F4F2EC;text-decoration:none;padding:14px 24px;border-radius:40px;border:1px solid rgba(244,242,236,.22);transition:border-color .3s,color .3s,transform .3s;white-space:nowrap">Agendar avaliação<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
-    <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+    <p class="swipe-hint" aria-hidden="true">Arraste para o lado →</p>
+    <div class="swipe" data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
       <figure class="reveal ba-card" style="position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,39,.2);background:#0E1014;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .4s">
         <img src="275a1d44-0d73-4b2b-afad-758394c8952b.jpg" loading="lazy" alt="Caso clínico de reabilitação oral em Itaquera — Dr. Diego Figueiredo Affonso, CROSP 72.278" style="display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#0E1014">
         <figcaption style="position:absolute;left:12px;top:12px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#1c1402;background:linear-gradient(135deg,#F0DC93,#C9A227);padding:4px 10px;border-radius:30px">Caso real 01</figcaption><figcaption style="position:absolute;left:0;right:0;bottom:0;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(244,242,236,.82);background:linear-gradient(180deg,rgba(11,12,15,0),rgba(11,12,15,.92) 55%);padding:22px 10px 9px;text-align:center;line-height:1.35">Dr. Diego Figueiredo Affonso — CROSP 72.278</figcaption>
       </figure>
       <figure class="reveal ba-card" style="position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,39,.2);background:#0E1014;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .4s">
-        <img src="1629584f-6866-4d4b-ac4e-62b3e3eff424.jpg" loading="lazy" alt="Caso clínico de reabilitação oral em Itaquera — Dr. Diego Figueiredo Affonso, CROSP 72.278" style="display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#0E1014">
-        <figcaption style="position:absolute;left:12px;top:12px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#1c1402;background:linear-gradient(135deg,#F0DC93,#C9A227);padding:4px 10px;border-radius:30px">Caso real 02</figcaption><figcaption style="position:absolute;left:0;right:0;bottom:0;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(244,242,236,.82);background:linear-gradient(180deg,rgba(11,12,15,0),rgba(11,12,15,.92) 55%);padding:22px 10px 9px;text-align:center;line-height:1.35">Dr. Diego Figueiredo Affonso — CROSP 72.278</figcaption>
+        <img src="ortodontia-caso-02.jpg" loading="lazy" alt="Tratamento com aparelho ortodôntico em Itaquera — Dra. Simone Batista, CROSP 72.351" style="display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#0E1014">
+        <figcaption style="position:absolute;left:12px;top:12px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#1c1402;background:linear-gradient(135deg,#F0DC93,#C9A227);padding:4px 10px;border-radius:30px">Caso real 02</figcaption><figcaption style="position:absolute;left:0;right:0;bottom:0;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(244,242,236,.82);background:linear-gradient(180deg,rgba(11,12,15,0),rgba(11,12,15,.92) 55%);padding:22px 10px 9px;text-align:center;line-height:1.35">Dra. Simone Batista — CROSP 72.351</figcaption>
       </figure>
       <figure class="reveal ba-card" style="position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,39,.2);background:#0E1014;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .4s">
         <img src="gengivoplastia-caso.jpg" loading="lazy" alt="Gengivoplastia em Itaquera, antes e depois — Dr. Diego Figueiredo Affonso, CROSP 72.278" style="display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#0E1014">
@@ -963,7 +989,8 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
         <a href="https://maps.google.com/maps?cid=13362042553056570205" target="_blank" rel="noopener" style="font-size:15px;font-weight:600;color:#E7D285;text-decoration:none;padding:13px 23px;border-radius:40px;border:1px solid rgba(201,162,39,.42)">Ver todas no Google</a>
       </div>
     </div>
-    <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px">
+    <p class="swipe-hint" aria-hidden="true">Arraste para o lado →</p>
+    <div class="swipe" data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px">
       <blockquote class="reveal" style="margin:0;background:linear-gradient(180deg,#13151A,#0E1014);border:1px solid rgba(201,162,39,.16);border-radius:18px;padding:28px">
         <div style="margin-bottom:14px;color:#E7D285;font-size:16px;letter-spacing:3px">★★★★★</div>
         <p style="font-size:15px;color:rgba(244,242,236,.82);font-weight:300;line-height:1.6">"Só tenho a elogiar o Dr. Diego e a Dra. Juliana, extraíram meus quatro sisos de forma muito profissional e gentil, sempre atenciosos e cuidadosos. (...) Recomendo muito."</p>
@@ -1015,7 +1042,8 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
         <p style="margin-top:10px;max-width:68ch;font-size:16.5px;color:rgba(244,242,236,.72);font-weight:300;line-height:1.65">A clínica fica dentro do estacionamento do Supermercado Lopes: é gratuito e tem muitas vagas. É chegar, estacionar bem na porta e entrar. Rua Sabbado D'Angelo, 1980, Itaquera.</p>
       </figcaption>
     </figure>
-    <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+    <p class="swipe-hint" aria-hidden="true">Arraste para o lado →</p>
+    <div class="swipe" data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
       <figure class="reveal photo" style="margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,39,.16);background:#13151A;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .4s"><img src="0715ab26-8eb6-49be-9183-ec61c32932f0.jpg" loading="lazy" alt="Recepção da clínica odontológica em Itaquera — Affonso Odontologia" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></figure>
       <figure class="reveal photo" style="margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,39,.16);background:#13151A;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .4s"><img src="eb5804f5-9a39-4d7b-8af0-367fa347318c.jpg" loading="lazy" alt="Consultório odontológico equipado em Itaquera, São Paulo — Dr. Diego Affonso" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></figure>
       <figure class="reveal photo" style="margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,39,.16);background:#13151A;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .4s"><img src="af8cea30-b29b-4735-9e38-c626bf16d901.jpg" loading="lazy" alt="Recepção da clínica odontológica em Itaquera — Affonso Odontologia" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></figure>
@@ -1102,7 +1130,8 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
       <h2 class="reveal" style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(32px,4.6vw,54px);line-height:1.05;color:#F4F2EC">Para você decidir<br>bem informado.</h2>
       <p class="reveal" style="margin-top:20px;font-size:17px;color:rgba(244,242,236,.6);font-weight:300;line-height:1.6">O que a gente explica no consultório, também publicado no nosso perfil do Google.</p>
     </div>
-    <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px">
+    <p class="swipe-hint" aria-hidden="true">Arraste para o lado →</p>
+    <div class="swipe" data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px">
       <article class="reveal" style="display:flex;flex-direction:column;background:linear-gradient(180deg,#13151A,#0E1014);border:1px solid rgba(201,162,39,.16);border-radius:18px;padding:28px">
         <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9A227;margin-bottom:14px">Antes de fechar</span>
         <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:25px;line-height:1.2;color:#F4F2EC;margin-bottom:12px">4 perguntas antes de fechar um implante</h3>
@@ -1178,7 +1207,8 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
       </div>
       <a class="reveal cta-gold" href="https://instagram.com/dr.diego.affonso" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#1c1402;text-decoration:none;padding:14px 24px;border-radius:40px;background:linear-gradient(135deg,#F0DC93,#C9A227);box-shadow:0 12px 30px -12px rgba(201,162,39,.7);transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s;white-space:nowrap"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4a3.7 3.7 0 0 1-1.4-.9 3.7 3.7 0 0 1-.9-1.4c-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm6.4-8.8a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"></path></svg>Seguir no Instagram</a>
     </div>
-    <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px" class="gal"></div>
+    <p class="swipe-hint" aria-hidden="true">Arraste para o lado →</p>
+    <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px" class="gal swipe"></div>
   </div>
 </section>
 
@@ -1285,6 +1315,7 @@ body{background:#0B0C0F;-webkit-font-smoothing:antialiased;text-rendering:optimi
   <svg viewBox="0 0 24 24" fill="#fff" style="width:32px;height:32px"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.7.9.8 1.7 1.1 2 1.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.2 1.4z"></path></svg>
 </a>
 
+<a id="ir-topo" href="#topo" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>
 </div>
 
 </x-dc>
@@ -1347,7 +1378,7 @@ class Component extends DCLogic {
     }
     this._io=io; this._wire=wire;
     // parallax glow
-    this._onScroll=()=>{ if(this._glow){ const y=window.scrollY; this._glow.style.transform='translateY('+(y*0.18)+'px)'; } };
+    this._onScroll=()=>{ const it=document.getElementById('ir-topo'); if(it) it.classList.toggle('on',window.scrollY>900); if(this._glow){ const y=window.scrollY; this._glow.style.transform='translateY('+(y*0.18)+'px)'; } };
     window.addEventListener('scroll',this._onScroll,{passive:true});
     // mobile menu
     if(this._burger&&this._menu){

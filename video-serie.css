@@ -1,0 +1,26 @@
+/* Player da serie de videos explicativos */
+.vs{position:relative;width:100%;max-width:330px;aspect-ratio:9/16;margin:0 auto;border-radius:20px;overflow:hidden;background:#0B0C0F;border:1px solid rgba(201,162,39,.28);font-family:'Hanken Grotesk',system-ui,sans-serif}
+.vs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vs button{font-family:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vs-area{position:absolute;inset:0;width:100%;height:100%;background:none;display:grid;place-items:center;padding:0}
+.vs button:focus-visible{outline:3px solid #F0DC93;outline-offset:-4px}
+.vs-play{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F0DC93,#C9A227);color:#1c1402;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.vs-play svg{width:30px;height:30px;margin-left:4px}
+.vs[data-estado="tocando"] .vs-play{display:none}
+.vs-pill{position:absolute;left:50%;top:19%;transform:translateX(-50%);display:none;align-items:center;gap:9px;white-space:nowrap;padding:13px 21px;border-radius:40px;background:linear-gradient(180deg,#F0DC93,#C9A227);color:#1c1402;font-size:16px;font-weight:700;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:vsp 1.5s ease-in-out infinite}
+.vs-pill svg{width:20px;height:20px;flex:none}
+.vs[data-estado="tocando"][data-som-agora="nao"][data-aviso="sim"] .vs-pill{display:inline-flex}
+@keyframes vsp{50%{transform:translateX(-50%) scale(1.07)}}
+.vs-mudo{position:absolute;right:10px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgba(8,14,22,.78);color:#F4F2EC;display:grid;place-items:center;padding:0}
+.vs-mudo svg{width:22px;height:22px}
+.vs[data-som-agora="nao"] .vs-on,.vs[data-som-agora="sim"] .vs-off{display:none}
+.vs-leg{position:absolute;left:12px;right:64px;bottom:16px;pointer-events:none;text-align:center}
+.vs-leg span{display:inline-block;padding:7px 11px;border-radius:10px;background:rgba(8,14,22,.82);color:#fff;font-size:14.5px;line-height:1.35;font-weight:600;white-space:pre-line}
+.vs-leg span:empty{display:none}
+.vs-barra{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#E7D285;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.vs-pill{animation:none}}
+/* O aviso grande sai antes de aparecerem as etiquetas do video; o botao dourado continua chamando */
+.vs[data-inicio="nao"] .vs-pill{display:none!important}
+.vs[data-estado="tocando"][data-som-agora="nao"][data-aviso="sim"][data-inicio="nao"] .vs-mudo{background:linear-gradient(180deg,#F0DC93,#C9A227);color:#1c1402;animation:vsb 1.4s ease-in-out infinite}
+@keyframes vsb{50%{transform:scale(1.14)}}
+@media(prefers-reduced-motion:reduce){.vs-mudo{animation:none!important}}

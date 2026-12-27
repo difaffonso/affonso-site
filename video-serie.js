@@ -59,11 +59,15 @@
     olho.observe(cx); pinta();
   }
 
+  // Lado a lado no computador, so o primeiro comeca sozinho
+  function outro(o){ return lista.some(function(x){return x!==o&&x.visivel&&!x.v.paused;}); }
+
   var olho=new IntersectionObserver(function(es){
-    es.forEach(function(e){
+    // primeiro quem saiu da tela, depois quem entrou
+    es.slice().sort(function(a,b){return a.intersectionRatio-b.intersectionRatio;}).forEach(function(e){
       var o=e.target.__vs; if(!o) return;
       o.visivel=e.isIntersecting&&e.intersectionRatio>=.55;
-      if(o.visivel){ if(!parado&&!o.pausou&&o.v.paused&&!document.hidden) o.tocar(); }
+      if(o.visivel){ if(!parado&&!o.pausou&&o.v.paused&&!document.hidden&&!outro(o)) o.tocar(); }
       else if(!o.v.paused) o.v.pause();
     });
   },{threshold:[0,.55]});
@@ -75,7 +79,7 @@
   document.addEventListener('visibilitychange',function(){
     lista.forEach(function(o){
       if(document.hidden) o.v.pause();
-      else if(o.visivel&&!o.pausou&&!parado) o.tocar();
+      else if(o.visivel&&!o.pausou&&!parado&&!outro(o)) o.tocar();
     });
   });
   // Primeiro toque em qualquer lugar da pagina liga o som. Links ficam de fora.

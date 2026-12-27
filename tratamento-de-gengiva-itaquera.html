@@ -198,10 +198,16 @@ footer a:hover{color:var(--ink)}
 .wa-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(11,12,15,0),rgba(11,12,15,.96) 34%)}
 .wa-bar .cta{width:100%;max-width:560px;margin:0 auto;display:flex}
 @media(min-width:760px){.wa-bar{left:auto;right:22px;bottom:22px;padding:0;background:none}.wa-bar .cta{width:auto}}
+.vbox{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:36px;align-items:center;margin:30px 0 10px}
+.vbox h2{margin-top:0}
+.vbox .cred{font-size:13.5px;line-height:1.55;color:rgba(244,242,236,.62);margin:20px 0 0}
+@media(max-width:700px){.vbox{grid-template-columns:1fr;gap:24px}}
 </style>
+<link rel="stylesheet" href="video-serie.css?v=2">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://site.affonsoodontologia.com.br/tratamento-de-gengiva-itaquera.html", "url": "https://site.affonsoodontologia.com.br/tratamento-de-gengiva-itaquera.html", "name": "Tratamento de gengiva em Itaquera", "description": "Tratamento de gengiva (periodontia) em Itaquera, SP: por que a gengiva sangra, gengivite e periodontite, limpeza e gengivoplastia.", "inLanguage": "pt-BR", "about": {"@type": "MedicalProcedure", "name": "Tratamento de gengiva"}, "provider": {"@type": "Dentist", "name": "Affonso Odontologia", "@id": "https://site.affonsoodontologia.com.br/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://site.affonsoodontologia.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Tratamento de gengiva", "item": "https://site.affonsoodontologia.com.br/tratamento-de-gengiva-itaquera.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Limpeza estraga ou amolece o dente?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O que amolece o dente é a perda de osso causada pela doença. Às vezes a pessoa só percebe depois que o tártaro sai, porque ele estava escondendo o problema."}}, {"@type": "Question", "name": "Enxaguante resolve o sangramento?", "acceptedAnswer": {"@type": "Answer", "text": "Sozinho, não. Ele não remove o tártaro. Se a gengiva sangra há mais de alguns dias, é hora de avaliar."}}, {"@type": "Question", "name": "Dente mole tem salvação?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de quanto osso ainda existe. Muitos dentes podem ser mantidos com tratamento e controle, e a radiografia ajuda a responder."}}, {"@type": "Question", "name": "Preciso tratar a gengiva antes de fazer implante?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A gengiva precisa estar saudável antes, porque a mesma inflamação pode atingir o osso em volta do implante."}}]}]}
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Por que a gengiva sangra?", "description": "Vídeo que mostra como a placa vira tártaro, a diferença entre gengivite e periodontite e o que fazer quando a gengiva sangra.", "thumbnailUrl": "https://site.affonsoodontologia.com.br/video-gengiva.jpg", "contentUrl": "https://site.affonsoodontologia.com.br/video-gengiva.mp4", "uploadDate": "2026-12-26T21:10:00-03:00", "duration": "PT53S", "inLanguage": "pt-BR", "transcript": "Sua gengiva sangra e você para de escovar com medo de machucar? É justamente o contrário. O sangramento é o primeiro aviso. Sem escova e fio dental, as bactérias formam uma película grudada no dente: a placa. Com o tempo, ela endurece e vira tártaro, que se acumula acima da gengiva. A gengiva inflama, incha e sangra. É a gengivite. Repare: o osso ainda está inteiro e dá para reverter. Quem deixa de limpar só piora. A inflamação desce pela raiz e vai destruindo o osso que segura o dente. É a periodontite. O dente perde a sustentação, amolece e pode até cair. Então, se sangrar, não pare. Escove com cuidado, use o fio dental e procure o dentista para uma limpeza. Affonso Odontologia, em Itaquera. Chama a gente no WhatsApp."}</script>
 </head>
 <body>
 
@@ -222,6 +228,24 @@ footer a:hover{color:var(--ink)}
     <span class="eyebrow">Periodontia · Itaquera, SP</span>
     <h1>Tratamento de gengiva em <em>Itaquera</em>: sangrar não é normal.</h1>
     <p class="lead">A doença da gengiva costuma avançar sem dor. Quando o dente amolece, ela já está ali há bastante tempo.</p>
+  </section>
+
+  <section class="vbox" id="video">
+        <div class="vs" data-som="auto" data-estado="parado" data-som-agora="nao" data-aviso="sim">
+          <video muted="muted" playsinline="playsinline" preload="none" poster="video-gengiva.jpg" width="720" height="1280" aria-label="Vídeo: por que a gengiva sangra?"><source src="video-gengiva.mp4" type="video/mp4"><track kind="captions" src="video-gengiva.vtt" srclang="pt-BR" label="Português"></video>
+          <button type="button" class="vs-area" aria-label="Assistir ao vídeo"><span class="vs-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"></path></svg></span></button>
+          <span class="vs-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"></path></svg>Toque para ouvir</span>
+          <div class="vs-ass" aria-hidden="true"><b>Affonso Odontologia</b> | Dr. Diego Affonso | CRO 72278</div>
+          <div class="vs-leg"><span></span></div>
+          <button type="button" class="vs-mudo" aria-label="Ligar o som"><svg class="vs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"></path></svg><svg class="vs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M17 9.500l5 5M22 9.500l-5 5"></path></svg></button>
+          <span class="vs-barra"></span>
+        </div>
+    <div>
+      <h2>Por que a gengiva sangra, em 1 minuto.</h2>
+      <p>Da placa ao tártaro, da gengivite à periodontite: o que acontece em volta do dente e o que fazer quando sangra.</p>
+      <a class="cta" href="https://wa.me/5511987669852?text=Ol%C3%A1%21%20Vi%20o%20v%C3%ADdeo%20sobre%20gengiva%20no%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a>
+      <p class="cred">Imagens e narração feitas por inteligência artificial, não mostram pacientes. Conteúdo informativo, não substitui a avaliação. Dr. Diego Figueiredo Affonso · CROSP 72.278.</p>
+    </div>
   </section>
 
   <h2>Por que a gengiva sangra?</h2>
@@ -324,5 +348,6 @@ footer a:hover{color:var(--ink)}
 </div>
 
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+<script src="video-serie.js?v=2"></script>
 </body>
 </html>
